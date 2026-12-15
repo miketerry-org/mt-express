@@ -12,62 +12,7 @@ const { csrfSync } = require("csrf-sync");
 const compression = require("compression");
 const cookieParser = require("cookie-parser");
 const path = require("path");
-
-/**
- * Reads a boolean environment variable.
- */
-function envBoolean(name, defaultValue) {
-  const value = process.env[name];
-
-  if (value === undefined || value === "") {
-    return defaultValue;
-  }
-
-  switch (value.toLowerCase()) {
-    case "true":
-    case "1":
-    case "yes":
-    case "on":
-      return true;
-
-    case "false":
-    case "0":
-    case "no":
-    case "off":
-      return false;
-
-    default:
-      throw new Error(`Invalid boolean value for ${name}: ${value}`);
-  }
-}
-
-/**
- * Reads a numeric environment variable.
- */
-function envNumber(name, defaultValue) {
-  const value = process.env[name];
-
-  if (value === undefined || value === "") {
-    return defaultValue;
-  }
-
-  const number = Number(value);
-
-  if (!Number.isFinite(number)) {
-    throw new Error(`Invalid numeric value for ${name}: ${value}`);
-  }
-
-  return number;
-}
-
-/**
- * Reads a string environment variable.
- */
-function envString(name, defaultValue = "") {
-  const value = process.env[name];
-
-  return value === undefined ? defaultValue : value;
-}
+const { envBoolean, envString, envNumber } = require("mt-utils");
 
 /**
  * Reads the Express trust proxy setting.
