@@ -1,6 +1,6 @@
 {
   "name": "zyx-express",
-  "version": "0.50.0",
+  "version": "0.50.1",
   "description": "Perform standard initialization of express application",
   "homepage": "https://github.com/miketerry-org/mt-express#readme",
   "bugs": {
