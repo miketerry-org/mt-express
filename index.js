@@ -12,7 +12,7 @@ const { csrfSync } = require("csrf-sync");
 const compression = require("compression");
 const cookieParser = require("cookie-parser");
 const path = require("path");
-const { envBoolean, envString, envNumber } = require("mt-utils");
+const { envBoolean, envString, envNumber } = require("zyx-utils");
 
 /**
  * Reads the Express trust proxy setting.
